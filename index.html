@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taikô - Restaurante Japonês</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <a href="#" class="logo">TAIKÔ<span>.</span></a>
+        <nav>
+          <ul>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="cart-toggle-btn" onclick="toggleCart()">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2z"
+              />
+            </svg>
+            <span id="cart-count">0</span>
+          </button>
+          <a href="#cardapio" class="nav-btn">Pedir Agora</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-subtitle">Tradicional & Contemporâneo</span>
+        <h1>Taikô Restaurante Japonês</h1>
+        <p class="hero-text">
+          O Taikô conquistou a fama de ser o melhor restaurante japonês do
+          interior, principalmente por prezar pelo atendimento, pelo ambiente e
+          pela qualidade de seus ingredientes e colaboradores.
+        </p>
+        <div class="hero-cta">
+          <a href="#cardapio" class="btn-primary">Pedir Delivery</a>
+          <a href="#cardapio" class="btn-secondary">Ver Cardápio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quem-somos">
+      <div class="about-grid">
+        <div class="about-img">
+          <img
+            src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?q=80&w=800&auto=format&fit=crop"
+            alt="Ambiente Taikô"
+          />
+        </div>
+        <div class="about-content">
+          <span class="section-tag">Nossa Essência</span>
+          <h3>Bem-Vindo ao Taikô</h3>
+          <p>
+            O Taikô conquistou a fama de ser o melhor restaurante japonês do
+            interior, principalmente por prezar pelo atendimento, pelo ambiente
+            e pela qualidade de seus ingredientes e colaboradores.
+          </p>
+          <p>
+            Todos os pratos são preparados na hora, garantindo o frescor máximo,
+            o sabor autêntico e uma experiência gastronômica memorável e
+            sofisticada para todos os nossos clientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="section-header">
+        <span class="section-tag">Menu Exclusivo</span>
+        <h2 class="section-title">Nosso Cardápio</h2>
+        <p class="section-subtitle">
+          Selecione uma categoria abaixo para visualizar os pratos e montar seu
+          pedido.
+        </p>
+      </div>
+
+      <div class="menu-categories">
+        <div
+          class="category-card card-rodizio active"
+          onclick="switchCategory('rodizio')"
+        >
+          <div class="category-content">
+            <h4 class="category-title">Rodízio Taikô</h4>
+          </div>
+        </div>
+        <div
+          class="category-card card-completo"
+          onclick="switchCategory('completo')"
+        >
+          <div class="category-content">
+            <h4 class="category-title">Cardápio Completo</h4>
+          </div>
+        </div>
+        <div
+          class="category-card card-bebidas"
+          onclick="switchCategory('bebidas')"
+        >
+          <div class="category-content">
+            <h4 class="category-title">Bebidas</h4>
+          </div>
+        </div>
+        <div
+          class="category-card card-coqueteis"
+          onclick="switchCategory('coqueteis')"
+        >
+          <div class="category-content">
+            <h4 class="category-title">Coquetéis</h4>
+          </div>
+        </div>
+        <div
+          class="category-card card-saques"
+          onclick="switchCategory('saques')"
+        >
+          <div class="category-content">
+            <h4 class="category-title">Saquês</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-display-container">
+        <div id="cat-rodizio" class="menu-tab-content active">
+          <div class="items-grid">
+            <div class="menu-item-card">
+              <div class="item-info">
+                <span class="item-tag">Mais Pedido</span>
+                <h3>Rodízio Tradicional</h3>
+                <p>
+                  Variedade completa de sushis, sashimis selecionados (salmão e
+                  peixe prego), temakis, grelhados, entradas quentes da cozinha
+                  e sobremesa especial da casa.
+                </p>
+                <span class="item-price">R$ 119,90</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Rodízio Tradicional', 119.9)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <span class="item-tag">Premium</span>
+                <h3>Rodízio Executivo VIP</h3>
+                <p>
+                  Tudo o que está incluso no tradicional mais uma seleção
+                  premium de sashimis de atum, polvo, ovas especiais, sushis
+                  maçaricados e frutos do mar da estação.
+                </p>
+                <span class="item-price">R$ 149,90</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Rodízio Executivo VIP', 149.9)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cat-completo" class="menu-tab-content">
+          <div class="items-grid">
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Combinado Taikô Clássico (20 Peças)</h3>
+                <p>
+                  5 Sashimis de Salmão, 4 Niguiris de Salmão, 4 Uramakis
+                  Filadélfia, 4 Hossomakis e 3 Jhou Salmão.
+                </p>
+                <span class="item-price">R$ 89,90</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Combinado Taikô Clássico (20Pçs)', 89.9)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Combinado Premium (32 Peças)</h3>
+                <p>
+                  8 Sashimis variados (Salmão/Atum), 6 Niguiris especiais, 6
+                  Uramakis Ebi, 6 Jhou Maçaricado e 6 Hot Rolls.
+                </p>
+                <span class="item-price">R$ 139,90</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Combinado Premium (32Pçs)', 139.9)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Yakisoba Misto Especial</h3>
+                <p>
+                  Macarrão selado na chapa com carne bovina, peito de frango,
+                  legumes selecionados frescos e molho especial de tonkatsu.
+                </p>
+                <span class="item-price">R$ 48,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Yakisoba Misto Especial', 48.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Uramaki Filadélfia (8 Peças)</h3>
+                <p>
+                  Arroz por fora com recheio de salmão fresco, cream cheese
+                  premium e cebolinha picada, finalizado com gergelim.
+                </p>
+                <span class="item-price">R$ 32,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Uramaki Filadélfia (8Pçs)', 32.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cat-bebidas" class="menu-tab-content">
+          <div class="items-grid">
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Refrigerante Lata</h3>
+                <p>
+                  Coca-Cola, Guaraná Antarctica ou Sprite (Opções Normal /
+                  Zero).
+                </p>
+                <span class="item-price">R$ 7,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Refrigerante Lata', 7.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Suco Natural de Laranja</h3>
+                <p>
+                  Suco natural extraído na hora da fruta pura, sem aditivos
+                  (500ml).
+                </p>
+                <span class="item-price">R$ 10,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Suco Natural de Laranja', 10.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Água Mineral</h3>
+                <p>Garrafa de 350ml - Escolha com gás ou sem gás.</p>
+                <span class="item-price">R$ 6,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Água Mineral', 6.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Cerveja Heineken Long Neck</h3>
+                <p>Cerveja Premium Lager Pilsen de 330ml bem gelada.</p>
+                <span class="item-price">R$ 12,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Cerveja Heineken Long Neck', 12.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cat-coqueteis" class="menu-tab-content">
+          <div class="items-grid">
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Caipirinha de Saquê</h3>
+                <p>
+                  Tradicional caipirosca oriental preparada com saquê nacional,
+                  açúcar orgânico e frutas à sua escolha (Morango ou Kiwi).
+                </p>
+                <span class="item-price">R$ 24,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Caipirinha de Saquê', 24.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Gin Tônica Taikô</h3>
+                <p>
+                  Gin artesanal premium, água tônica de qualidade, infusão de
+                  zimbro, cardamomo e uma rodela de limão siciliano.
+                </p>
+                <span class="item-price">R$ 28,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Gin Tônica Taikô', 28.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Moscow Mule Oriental</h3>
+                <p>
+                  Vodka, suco de limão fresco, xarope simples e uma espuma
+                  artesanal densa e refrescante de gengibre com raspas de limão.
+                </p>
+                <span class="item-price">R$ 30,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Moscow Mule Oriental', 30.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cat-saques" class="menu-tab-content">
+          <div class="items-grid">
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Saquê Azuma Kirin Dourado (Dose)</h3>
+                <p>
+                  Dose generosa de saquê nacional de excelente qualidade,
+                  perfeito para acompanhar peixes brancos quentes ou frios.
+                </p>
+                <span class="item-price">R$ 18,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Saquê Azuma Kirin (Dose)', 18.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Saquê Importado Hakushika (720ml)</h3>
+                <p>
+                  Garrafa fechada de saquê japonês tradicional tipo Honjozo,
+                  sabor leve, seco e incrivelmente equilibrado.
+                </p>
+                <span class="item-price">R$ 160,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Saquê Hakushika Garrafa', 160.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+            <div class="menu-item-card">
+              <div class="item-info">
+                <h3>Saquê Junmai Daisen (Dose)</h3>
+                <p>
+                  Saquê artesanal puro grão premium importado, servido gelado no
+                  tradicional copo transbordante masu.
+                </p>
+                <span class="item-price">R$ 35,00</span>
+                <button
+                  class="btn-add-cart"
+                  onclick="addToCart('Saquê Junmai Daisen (Dose)', 35.0)"
+                >
+                  Adicionar ao Pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights-container">
+        <div class="highlight-box">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"
+              />
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <h4>Dúvidas no Rodízio?</h4>
+            <p>
+              Nossa equipe está pronta para explicar todas as opções exclusivas
+              inclusas no serviço presencial diário.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21 5c-1.11-.74-2.52-1-4-1-2.5 0-5.5 1.5-8 1.5C6.5 5.5 4 4 2 4v14c2 0 4.5 1.5 7 1.5 2.5 0 5.5-1.5 8-1.5 1.48 0 2.89.26 4 1V5zm-2 12c-.87-.34-2-.5-3-.5-2 0-4.5 1.12-6.5 1.5V6.5c2-.38 4.5-1.5 6.5-1.5 1 0 2.13.16 3 .5v11.5z"
+              />
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <h4>Carta de Bebidas</h4>
+            <p>
+              Harmonize seus pratos frios e sashimis gordurosos com a nossa
+              variada linha de drinks autorais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="shopping-cart-drawer" class="cart-drawer">
+      <div class="cart-header">
+        <h3>Sua Sacola</h3>
+        <button class="close-cart-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div id="cart-items-container" class="cart-body">
+        <p class="empty-cart-text">Sua sacola está vazia.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cart-total-value">R$ 0,00</span>
+        </div>
+        <button class="btn-checkout" onclick="checkoutWhatsApp()">
+          Finalizar via WhatsApp
+        </button>
+      </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <section class="newsletter-section">
+      <div class="newsletter-content">
+        <h3>Newsletter</h3>
+        <p>
+          Receba novidades, eventos especiais e updates do Taikô diretamente no
+          seu e-mail.
+        </p>
+        <form
+          class="newsletter-form"
+          onsubmit="
+            event.preventDefault();
+            alert('Obrigado por se inscrever!');
+          "
+        >
+          <input type="email" placeholder="Seu melhor e-mail" required />
+          <button type="submit">Inscrever</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="localizacao" style="padding-bottom: 120px">
+      <div class="section-header">
+        <span class="section-tag">Onde Estamos & Contato</span>
+        <h2 class="section-title">Localização & Contato</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="map-box">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+              />
+            </svg>
+            <h4>Visite Nosso Espaço</h4>
+            <p
+              style="
+                font-size: 14px;
+                color: var(--text-secondary);
+                max-width: 300px;
+                margin-bottom: 20px;
+              "
+            >
+              Rua 9 CJ, 411 - Loja 09 - Cidade Jardim - Rio Claro/SP
+            </p>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              class="btn-secondary"
+              style="padding: 10px 20px; font-size: 13px"
+              >Abrir no Google Maps</a
+            >
+          </div>
+        </div>
+
+        <div class="contact-info-list" id="contato">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                />
+              </svg>
+            </div>
+            <div class="contact-text">
+              <h5>Endereço</h5>
+              <p>
+                Rua 9 CJ, 411 - Loja 09<br />Cidade Jardim - Rio Claro/SP<br />CEP
+                13501-100
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                />
+              </svg>
+            </div>
+            <div class="contact-text">
+              <h5>Telefone</h5>
+              <p><a href="tel:1935255555">(19) 3525.5555</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+            </div>
+            <div class="contact-text">
+              <h5>E-mail</h5>
+              <p>
+                <a href="mailto:taiko@restaurantetaiko.com.br"
+                  >taiko@restaurantetaiko.com.br</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-container">
+        <p class="footer-copy">
+          © 2026 Taikô Restaurante Japonês. Todos os direitos reservados.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+              />
+            </svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/551935255555" class="whatsapp-fixed" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.85.001-2.634-1.023-5.11-2.884-6.973C16.58 1.92 14.108.895 11.474.895 6.038.895 1.617 5.308 1.614 10.745c-.001 1.7.453 3.359 1.314 4.816L1.97 21.034l5.648-1.48c-1.52 1.03-2.71 1.49-1.97-.4zM17.65 19.23c-.303-.151-1.793-.884-2.07-.986-.279-.101-.481-.151-.683.152-.201.302-.782.984-.96 1.186-.176.201-.353.226-.656.075-.302-.151-1.277-.47-2.433-1.499-.9-.803-1.507-1.795-1.684-2.097-.177-.302-.018-.466.133-.616.135-.135.303-.353.454-.529.151-.177.202-.277.302-.479.102-.201.051-.377-.026-.529-.075-.152-.683-1.644-.936-2.253-.247-.594-.499-.514-.683-.524-.176-.01-.378-.011-.58-.011-.202 0-.529.076-.807.377-.278.302-1.06 1.037-1.06 2.529 0 1.492 1.085 2.934 1.236 3.136.152.202 2.136 3.261 5.174 4.568.723.311 1.287.497 1.728.638.727.23 1.39.197 1.913.119.583-.087 1.793-.733 2.046-1.442.252-.708.252-1.314.176-1.442-.076-.128-.278-.204-.58-.356z"
+        />
+      </svg>
+    </a>
+
+    <script src="script.js"></script>
+  </body>
+</html>
